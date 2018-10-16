@@ -163,5 +163,70 @@ para:
 |val|string|
 
 
+#### &nbsp; GetDeviceOpLog
+
+format: {"method": "GetDeviceOpLog", "params":[pwd, para], "id": 1}
+
+return: array of log item
+
+para:
+
+|name|type|remark|
+|-|-|-|
+|deviceid|string|
+|start_ts|integer|start timestamp|
+|stop_ts|integer|stop timestamp|
+
+log item:
+
+|name|type|remark|
+|-|-|-|
+|deviceid|string|
+|cts|integer|created timestamp
+|req|string|request|
+|res|string|response|
+
+
+#### &nbsp; GetDeviceOpErrorCount
+
+format: {"method": "GetDeviceOpErrorCount", "params":[pwd, para], "id": 1}
+
+return: array of record
+
+para:
+
+|name|type|remark|
+|-|-|-|
+|start_ts|integer|start timestamp|
+|stop_ts|integer|stop timestamp|
+
+record:
+
+|name|type|remark|
+|-|-|-|
+|deviceid|string|
+|device_no|string|device type|
+|device_name|string|
+|error_count|integer|
+
+
+
+
+#### &nbsp; RebootDevice
+
+format: {"method": "SearchDevice", "params":[pwd, para], "id": 1}
+
+return: array of device
+
+para:
+
+|name|type|remark|
+|-|-|-|
+|name|string|"name" or "id"
+|val|string|
+
+
+
+
 
 
