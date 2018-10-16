@@ -39,35 +39,23 @@ print(res['result'])
 "backup" returns all modules with backup data
 
 
-#### &nbsp; SetDevice
+#### &nbsp; ProbeDevice
 
-format: {"method": "SetDevice", "params": [pwd, {"device": device info}], "id": 1]
+open a network and probe unregistered devices. Probing devices need 120 seconds once.
 
-return: device info
+format: {"method": "ProbeDevice", "params": [pwd, {"moduleid": "121"}], "id": 1}
+
+return: array of device
 
 parameters:
 
 |name|type|remark|
 |-|-|-|
 |pwd|string|system password|
-|device|json object|device info|
+|moduleid|string||
 
-&nbsp;
-
-device info:
-
-|name|type|remark|
-|-|-|-|
-|id|string|a.k.a mac address|
-|nid|integer|network id|
-|moduleid|string|module mac address|
-|name|string|
-|device_no|string|device type|
-|remark|string|
-
- 
 ```python
-resp = requests.post(url, json={"method": "SetDevice", "params": ["test", {"device": {"id": "12",...}}], "id": 1})
+resp = requests.post(url, json={"method": "ProbeDevice", "params": ["test", {"moduleid": "12"}], "id": 1})
 
 res = resp.json()
 
@@ -75,20 +63,22 @@ print(res['result'])
 ```
 
 
-#### &nbsp; GetDevice
+#### &nbsp; ResetModule
 
-format: {"method": "GetDevice", "params": [pwd, deviceid], "id": 1}
+factory reset module (Warning: All registered devices need to register again)
 
-return: device info
+format: {"method": "ResetModule", "params": [pwd, moduleid], "id": 1}
+
+return: "ok"
 
 |name|type|remark|
 |-|-|-|
 |pwd|string|password|
-|deviceid|string|device mac address|
+|moduleid|string||
 
 
 ```python
-resp = requests.post(url, json={"method": "GetDevice", "params": ["test", "01234"], "id": 1})
+resp = requests.post(url, json={"method": "ResetModule", "params": ["test", "01234"], "id": 1})
 
 res = resp.json()
 
@@ -96,32 +86,43 @@ print(res['result'])
 ```
 
 
-#### &nbsp; GetDeviceNId
+#### &nbsp; BackupModule
 
-format: {"method": "GetDeviceNId", "params": [pwd, deviceid, moduleid], "id": 1}
+backup module data
 
-return: network id
+format: {"method": "BackupModule", "params": [pwd, moduleid], "id": 1}
 
+return: "ok"
 
 parameters
 
 
 |name|type|remark|
 |-|-|-|
-|pwd|string|password
-|deviceid|string|
+|pwd|string|password|
 |moduleid|string|
 
-result:
+
+#### &nbsp; RestoreModule
+
+restore module by using a backup. (Note: moduleid will change if uses a different module backup)
+
+format: {"method": "RestoreModule", "params": [pwd, target_moduleid, src_moduleid], "id": 1}
+
+return: "ok" or "failed"
+
+parameters:
 
 |name|type|remark|
 |-|-|-|
-|nid|integer|
+|pwd|string|
+|target_moduleid|string|module you want to restore|
+|src_moduleid|string|module where backup is from|
 
 
-#### &nbsp; RemoveDevice
+#### &nbsp; RebootModule
 
-format: {"method": "RemoveDevice", "params": [pwd, deviceids], "id": 1}
+format: {"method": "RebootModule", "params": [pwd, moduleid], "id": 1}
 
 return: "ok"
 
@@ -130,89 +131,4 @@ parameters:
 |name|type|remark|
 |-|-|-|
 |pwd|string|
-|deviceids|array of string|
-
-
-#### &nbsp; ResetDevice
-
-factory reset devices
-
-format: {"method": "ResetDevice", "params": [pwd, deviceids], "id": 1}
-
-return: "ok"
-
-parameters:
-
-|name|type|remark|
-|-|-|-|
-|pwd|string|
-|deviceids|array of string|
-
-#### &nbsp; SearchDevice
-
-format: {"method": "SearchDevice", "params":[pwd, para], "id": 1}
-
-return: array of device
-
-para:
-
-|name|type|remark|
-|-|-|-|
-|name|string|"name" or "id"
-|val|string|
-
-
-#### &nbsp; GetDeviceOpLog
-
-format: {"method": "GetDeviceOpLog", "params":[pwd, para], "id": 1}
-
-return: array of log item
-
-para:
-
-|name|type|remark|
-|-|-|-|
-|deviceid|string|
-|start_ts|integer|start timestamp|
-|stop_ts|integer|stop timestamp|
-
-log item:
-
-|name|type|remark|
-|-|-|-|
-|deviceid|string|
-|cts|integer|created timestamp
-|req|string|request|
-|res|string|response|
-
-
-#### &nbsp; GetDeviceOpErrorCount
-
-format: {"method": "GetDeviceOpErrorCount", "params":[pwd, para], "id": 1}
-
-return: array of record
-
-para:
-
-|name|type|remark|
-|-|-|-|
-|start_ts|integer|start timestamp|
-|stop_ts|integer|stop timestamp|
-
-record:
-
-|name|type|remark|
-|-|-|-|
-|deviceid|string|
-|device_no|string|device type|
-|device_name|string|
-|error_count|integer|
-
-
-
-
-#### &nbsp; RebootDevice
-
-format: {"method": "RebootDevice", "params":[pwd, deviceids], "id": 1}
-
-return: "ok"
+|moduleid|string|
