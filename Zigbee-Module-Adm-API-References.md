@@ -1,6 +1,6 @@
 ### Zigbee Module Adm API
 
-##### &nbsp; url: http://localhost:8000/rxg/api/zbmoduleadm for http, "id" is always 1
+##### &nbsp; url: http://localhost:8000/rxg/api/zbmoduleadm
 
 #### &nbsp; ListModule
 
