@@ -97,39 +97,28 @@ print(res['result'])
 ```
 
 
-#### &nbsp; SampleSensor
+#### &nbsp; GetDeviceNId
 
-retrieving sensor data
+format: {"method": "GetDeviceNId", "params": [pwd, deviceid, moduleid], "id": 1}
 
-format: {"method": "SampleSensor", "params": [{"deviceids": [], "sample_count": integer}, "id": 1]
+return: network id
 
-return: sample info
 
 parameters
 
 
 |name|type|remark|
 |-|-|-|
-|deviceids|array of string|
-|sample_count|integer|optional, default is 10|
+|pwd|string|password
+|deviceid|string|
+|moduleid|string|
 
 result:
 
 |name|type|remark|
 |-|-|-|
-|sensorids|array of string|
-|log_tbl|json object|{sensorid: [sampling data,...]}|
+|nid|integer|
 
-
-sampling data format:
-
-|name|type|remark|
-|-|-|-|
-|sensorid|string|
-|sensor_name|string|
-|deviceid|string|
-|val|double|sensor value|
-|cts|integer|created timestamp|
 
 #### &nbsp; ReadDevice
 
