@@ -214,19 +214,6 @@ record:
 
 #### &nbsp; RebootDevice
 
-format: {"method": "SearchDevice", "params":[pwd, para], "id": 1}
+format: {"method": "RebootDevice", "params":[pwd, deviceids], "id": 1}
 
-return: array of device
-
-para:
-
-|name|type|remark|
-|-|-|-|
-|name|string|"name" or "id"
-|val|string|
-
-
-
-
-
-
+return: "ok"
