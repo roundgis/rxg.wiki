@@ -120,37 +120,48 @@ result:
 |nid|integer|
 
 
-#### &nbsp; ReadDevice
+#### &nbsp; RemoveDevice
 
-reading latest device status
+format: {"method": "RemoveDevice", "params": [pwd, deviceids], "id": 1}
 
-format: {"method": "ReadDevice", "params": [{"deviceids":[]}, "id": 1]
-
-return: array of device
+return: "ok"
 
 parameters:
 
 |name|type|remark|
 |-|-|-|
+|pwd|string|
 |deviceids|array of string|
 
-device status:
+
+#### &nbsp; ResetDevice
+
+factory reset devices
+
+format: {"method": "ResetDevice", "params": [pwd, deviceids], "id": 1}
+
+return: "ok"
+
+parameters:
 
 |name|type|remark|
 |-|-|-|
-|id|string|
-|nid|integer|network id|
-|name|string|
-|moduleid|string|
-|device_no|string|device type|
-|vals|array of number/string|depends upon device type|
+|pwd|string|
+|deviceids|array of string|
 
-only device with valid network id (a.k.a nid > 0) will be returned
+#### &nbsp; SearchDevice
 
-```python
-resp = requests.post(url, json={"method": "ReadDevice", "params": [{"deviceids": ["0121221","1212111"]}], "id": 1})
+format: {"method": "SearchDevice", "params":[pwd, para], "id": 1}
 
-res = resp.json()
+return: array of device
 
-print(res['result'])
-```
+para:
+
+|name|type|remark|
+|-|-|-|
+|name|string|"name" or "id"
+|val|string|
+
+
+
+
