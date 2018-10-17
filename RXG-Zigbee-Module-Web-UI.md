@@ -8,3 +8,5 @@ press "active module", RXG will list all working 2538 modules
 
 ![](https://user-images.githubusercontent.com/13267776/47107893-159a9f80-d27d-11e8-8d5f-10a7030bdf33.png)
 
+Sometimes, you might see an empty list even 2538 has been plugged into. The solution is: reboot the computer and try again.
+
