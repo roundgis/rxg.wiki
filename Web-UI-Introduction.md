@@ -5,7 +5,7 @@
    1. URL: http://localhost:8000/rxg/adm/login (default password is root)
    2. Zigbee Devices Adm, [here](https://github.com/roundgis/egms/wiki/EGMS-CMS-Group-%E7%AE%A1%E7%90%86)
    3. Zigbee Module Adm, [here](https://github.com/roundgis/egms/wiki/EGMS-CMS-User-%E7%AE%A1%E7%90%86)
-   4. System Config, [here](https://github.com/roundgis/egms/wiki/EGMS-CMS-Rx-Gateway-%E7%AE%A1%E7%90%86)
+   4. System Config, [here](https://github.com/roundgis/rxg/wiki/RXG-Sys-Config-Web-UI)
 
 2. Data Sampling
    1. 业务UI的URL为 host/rgx/entry
